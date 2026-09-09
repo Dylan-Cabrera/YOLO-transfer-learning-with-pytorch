@@ -1,0 +1,35 @@
+# Dependencias del proyecto (Intel XPU / Arc).
+#
+# Instalar con:
+#     uv pip install -r requirements.txt
+#
+# POR QUE ESTAN PINEADAS Y CON ESTE INDEX
+# ---------------------------------------
+# El paquete `torch` de PyPI es la build de CUDA. Pedir `torch` a secas hace
+# que cualquier reinstalacion reemplace la build `+xpu` por la de CUDA y
+# arrastre ~20 paquetes `nvidia-*` mas `triton`, dejando
+# `torch.xpu.is_available()` en False y el entrenamiento cayendo a CPU.
+#
+# La build de XPU solo existe en el index de abajo, y las versiones locales
+# (`+xpu`) no se pueden satisfacer desde PyPI: con estos pines, el resolver no
+# puede elegir la variante equivocada aunque quiera. Por eso ya no hace falta
+# el `pip uninstall nvidia-* triton` manual que documentaba el README.
+--extra-index-url https://download.pytorch.org/whl/xpu
+
+torch==2.8.0+xpu
+torchvision==0.23.0+xpu
+pytorch-triton-xpu==3.4.0   # backend de Triton para XPU; NO es el `triton` de CUDA
+
+numpy==2.5.2
+opencv-python==5.0.0.93
+ultralytics==8.4.130
+
+# Metricas de deteccion.
+# `faster-coco-eval` no es opcional: es el backend que usa metrics.py, porque
+# el default (pycocotools) devuelve mAP@50-95 = -1 cuando se le piden
+# `max_detection_thresholds` distintos de los de COCO. Ver metrics.py.
+torchmetrics==1.9.0
+faster-coco-eval==1.8.0
+pycocotools==2.0.11
+
+tensorboard==2.21.0
