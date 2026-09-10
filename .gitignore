@@ -41,4 +41,7 @@ wheels/
 # Project-specific
 runs_vanilla/
 test/
+dataset/
+model/
+notas.md
 *.ipynb_checkpoints
